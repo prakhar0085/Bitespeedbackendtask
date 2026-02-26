@@ -1,6 +1,6 @@
 # Bitespeed Identity Reconciliation Server
 
-This is a production-ready Node.js backend to solve the "Identity Reconciliation" problem.
+
 
 ## 🛠 Tech Stack
 - **Node.js** & **Express.js** 
