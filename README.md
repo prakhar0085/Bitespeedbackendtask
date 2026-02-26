@@ -70,7 +70,7 @@ Attempts to reconcile user identities based on their email or phone number.
 
 Open postman 
 1. Method: Select POST 
-2. URL: Enter http://localhost:3000/identify
+2. URL: https://bitespeedbackendtask-ovhk.onrender.com/identify
 3. Body Tab:
 Click on the Body tab (below the URL bar).
 Select the raw radio button.
@@ -81,8 +81,8 @@ Paste this into the Postman body and click Send:
 ```
 json
 {
-  "email": "lorraine@hillvalley.edu",
-  "phoneNumber": "123456"
+  "email": "lorraineee@hillvalley.edu",
+  "phoneNumber": "1234567"
 }
 ```
 Expected Result: A new primary contact is created. Note the primaryContatctId.
@@ -91,8 +91,8 @@ Change the body to this and click Send:
 ```
 json
 {
-  "email": "george@hillvalley.edu",
-  "phoneNumber": "123456"
+  "email": "georgeee@hillvalley.edu",
+  "phoneNumber": "1234567"
 }
 ```
 Expected Result: Since the phone number matches, it returns the same primaryContatctId from step 1, but now you'll see both emails in the array.
@@ -101,8 +101,8 @@ Change the body to this and click Send:
 ```
 json
 {
-  "email": "doc@brown.com",
-  "phoneNumber": "888888"
+  "email": "docc@brown.com",
+  "phoneNumber": "8888889"
 }
 ```
 Expected Result: This creates a new primaryContatctId because neither the email nor the phone matches the previous records.
@@ -111,8 +111,7 @@ Change the body to this and click Send:
 ```
 json
 {
-  "email": "doc@brown.com",
-  "phoneNumber": "123456"
+  "email": "docc@brown.com",
+  "phoneNumber": "1234567"
 }
 ```
-Expected Result: This is the magic part! The system sees that this request matches "Doc Blue" (email) AND "Lorraine" (phone). It will merge them, making one of them (the newer one) a secondary of the older one. You will see one primary ID and all emails/phones combined.
